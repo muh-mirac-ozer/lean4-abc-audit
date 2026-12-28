@@ -3,15 +3,17 @@ Copyright (c) 2026 Muhammed Miraç Özer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Muhammed Miraç Özer
 -/
-import Mathlib.RingTheory.Radical.NatInt
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Finset.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.RingTheory.Radical.NatInt
 
 /-!
 # Cross-Branch Pure-Mathlib Equivalence & Cutoff Bridge for the *abc* Conjecture
 
 This standalone, minimal-import module bridges the formalization conventions used across:
-- `lsernau/abc-lean` (Branch A): Mathlib's `UniqueFactorizationMonoid.radical`, `a.Coprime b`,
+- `lsernau/abc-lean`: Mathlib's `UniqueFactorizationMonoid.radical`, `a.Coprime b`,
   non-strict constant inequality `c ≤ K * rad(abc)^(1+ε)`, finiteness, and `ℤ` forms;
 - `openai/math` (`OAI.NumberTheory.ABC`, Branch B): custom `n.primeFactors.prod id`,
   pairwise coprimality of `{a, b, c}`, strict inequality `c < K * rad(abc)^(1+ε)`,
@@ -26,6 +28,8 @@ concrete `(1, 8, 9)` high-quality witness (`6^(6/5) < 9`, hence `quality 1 8 9 >
 
 Zero `sorry`, zero custom axioms, zero dependencies outside Mathlib4.
 -/
+
+@[expose] public section
 
 open UniqueFactorizationMonoid Real
 
@@ -64,16 +68,17 @@ def AbcInt (ε : ℝ) : Prop :=
   ∃ K : ℝ, 0 < K ∧ ∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 → IsCoprime a b → a + b = c →
     ((max |a| (max |b| |c|) : ℤ) : ℝ) ≤ K * ((radical (a * b * c) : ℤ) : ℝ) ^ (1 + ε)
 
-/-- **Theorem 1.** The custom radical `n.primeFactors.prod id` (Branch B and `cghart`) equals
-Mathlib's `UniqueFactorizationMonoid.radical n` for every natural number `n`. -/
+/-- **Theorem 1.** The custom radical `n.primeFactors.prod id` (`openai/math` and
+`cghart/alpoge-statements-audit`) equals Mathlib's `UniqueFactorizationMonoid.radical n` for every
+natural number `n`. -/
 theorem natPrimeFactorsProd_eq_radical (n : ℕ) :
     oaiRadical n = radical n := by
   unfold oaiRadical
   rw [Nat.radical_eq_prod_primeFactors]
   rfl
 
-/-- **Theorem 2.** When `a + b = c`, pairwise coprimality of `{a, b, c}` (Branch B) is equivalent
-to `a.Coprime b` (Branch A). -/
+/-- **Theorem 2.** When `a + b = c`, pairwise coprimality of `{a, b, c}` (`openai/math`) is
+equivalent to `a.Coprime b` (`lsernau/abc-lean`). -/
 theorem pairwise_coprime_triple_iff {a b c : ℕ} (ha : 0 < a) (hb : 0 < b) (hadd : a + b = c) :
     ({a, b, c} : Set ℕ).Pairwise Nat.Coprime ↔ a.Coprime b := by
   constructor
@@ -123,7 +128,7 @@ theorem abcConstantLe_iff_abcConstantLt (ε : ℝ) :
 
 /-- **Theorem 4 (Sharp Generalized Cutoff).** If `c ≤ K * R^(1+δ)` and `R^(1+ε) < c` with
 `0 < δ < ε`, `K > 0`, and `R > 0`, then `c < K ^ ((1 + ε) / (ε - δ))`. Choosing `δ = ε / 2`
-recovers the weaker hard-coded exponent `2 + 2 / ε` used in both Branches A and B. -/
+recovers the weaker hard-coded exponent `2 + 2 / ε` used in both formalizations. -/
 theorem explicit_cutoff_of_constant_bound {c R K δ ε : ℝ}
     (hR : 0 < R) (hK : 0 < K) (hδ : 0 < δ) (hδε : δ < ε)
     (hupper : c ≤ K * R ^ (1 + δ)) (hexc : R ^ (1 + ε) < c) :
