@@ -1,0 +1,20 @@
+{
+  "branch": "upstream_openai_abc",
+  "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "cmd": [
+    "lake",
+    "build",
+    "OAI.NumberTheory.ABC.Main",
+    "OAI.NumberTheory.ABC.Effective.Main"
+  ],
+  "ram_gb": 50.99,
+  "targets": [
+    "OAI.NumberTheory.ABC.Main",
+    "OAI.NumberTheory.ABC.Effective.Main"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 626.67,
+  "log_lines": 587
+}

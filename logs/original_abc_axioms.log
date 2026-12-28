@@ -1,0 +1,15 @@
+'NumberTheory.ABC.Bridge.natPrimeFactorsProd_eq_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberTheory.ABC.Bridge.pairwise_coprime_triple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberTheory.ABC.Bridge.abcConstantLe_iff_abcConstantLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberTheory.ABC.Bridge.explicit_cutoff_of_constant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberTheory.ABC.Bridge.abcConstantLe_implies_finiteExceptions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NumberTheory.ABC.Bridge.finiteExceptions_implies_abcConstantLe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NumberTheory.ABC.Bridge.finiteExceptions_iff_qualityFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberTheory.ABC.Bridge.abcConstantLe_iff_abcInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberTheory.ABC.Bridge.logRadicalBound_iff_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberTheory.ABC.Bridge.frey_discriminant_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberTheory.ABC.Bridge.witness_1_8_9_quality_gt_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
